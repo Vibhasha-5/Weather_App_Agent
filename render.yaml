@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: weather-agent-backend
+    runtime: node
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromSecret: db_host
+      - key: DB_PORT
+        fromSecret: db_port
+      - key: DB_NAME
+        fromSecret: db_name
+      - key: DB_USER
+        fromSecret: db_user
+      - key: DB_PASSWORD
+        fromSecret: db_password
+  - type: pserv
+    name: weather-agent-db
+    runtime: postgresql
+    version: 15
+    plan: starter
+    disk:
+      name: weather-agent-disk
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 1
+    envVars:
+      - key: POSTGRES_DB
+        value: weather_agent
+      - key: POSTGRES_USER
+        value: weather_user
+      - key: POSTGRES_PASSWORD
+        generateValue: true
+      - key: PGDATA
+        value: /var/lib/postgresql/data/pgdata

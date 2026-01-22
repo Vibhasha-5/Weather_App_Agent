@@ -3,13 +3,6 @@ import { streamWeatherAgent } from '../services/weatherAgent';
 import { generateId, getStoredMessages, saveMessages, isValidMessage } from '../utils';
 import type { Message, ChatState } from '../types';
 
-// Extend the ImportMeta interface to include env
-interface ImportMeta {
-  env: {
-    VITE_COLLEGE_ROLL_NUMBER: string;
-  };
-}
-
 export const useChat = () => {
   const [state, setState] = useState<ChatState>({
     messages: [],
@@ -18,7 +11,7 @@ export const useChat = () => {
   });
 
   const threadId = useRef<string>(
-    import.meta.env.VITE_COLLEGE_ROLL_NUMBER || 'demo-thread'
+    (import.meta.env as any).VITE_COLLEGE_ROLL_NUMBER || 'demo-thread'
   );
 
   // Load messages from localStorage on mount

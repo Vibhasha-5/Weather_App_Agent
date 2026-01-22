@@ -16,3 +16,11 @@ Thumbs.db
 
 # IDE
 .vscode/
+
+node_modules/
+.env
+.env.local
+frontend/.env
+backend/.env
+dist/
+
