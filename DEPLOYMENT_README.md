@@ -12,6 +12,7 @@
 1. Connect your GitHub repository to Render.com.
 2. Render.com will use the `render.yaml` configuration to deploy both the web service and PostgreSQL database.
 3. Set the following secrets in Render.com dashboard:
+   - `openrouter_api_key`: Your OpenRouter API key (get from https://openrouter.ai/keys)
    - `db_host`: Your database host (provided by Render)
    - `db_port`: Your database port (provided by Render)
    - `db_name`: Your database name (provided by Render)

@@ -1,6 +1,7 @@
 import type { WeatherAgentRequest, StreamChunk } from '../types';
+import { API_BASE_URL } from '../config/api';
 
-const API_ENDPOINT = 'http://localhost:3001/api/agents/weatherAgent/stream';
+const API_ENDPOINT = `${API_BASE_URL}/api/agents/weatherAgent/stream`;
 
 export async function* streamWeatherAgent(
   userMessage: string,
