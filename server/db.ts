@@ -15,27 +15,22 @@ export const db = pgp({
 
 export async function initializeDatabase() {
   try {
-    // Verify pgvector extension exists
-    const extension = await db.oneOrNone(
-      "SELECT 1 FROM pg_extension WHERE extname = 'vector'"
-    );
-
-    if (!extension) {
-      throw new Error('pgvector extension is not enabled in this database');
-    }
-
+    try {
+  await db.none("CREATE EXTENSION IF NOT EXISTS vector");
+  console.log("✓ pgvector enabled");
+} catch (err) {
+  console.warn("⚠️ pgvector not available, continuing without embeddings");
+}
     // Create tables
-    await db.none(`
-      CREATE TABLE IF NOT EXISTS messages (
-        id SERIAL PRIMARY KEY,
-        thread_id VARCHAR(255),
-        role VARCHAR(50),
-        content TEXT,
-        embedding vector(1536),
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      );
-      CREATE INDEX IF NOT EXISTS idx_thread_id ON messages(thread_id);
-    `);
+await db.none(`
+  CREATE TABLE IF NOT EXISTS messages (
+    id SERIAL PRIMARY KEY,
+    thread_id VARCHAR(255),
+    role VARCHAR(50),
+    content TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );
+`);
 
     console.log('✓ Database initialized successfully');
   } catch (error) {
