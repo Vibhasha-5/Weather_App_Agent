@@ -33,10 +33,10 @@ export async function* streamWeatherAgent(
       body: JSON.stringify(requestBody),
     });
 
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status}`);
-    }
-
+if (!response.ok) {
+  const text = await response.text();
+  throw new Error(`API Error ${response.status}: ${text}`);
+}
     if (!response.body) {
       throw new Error('No response body');
     }
