@@ -5,7 +5,7 @@ dotenv.config();
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import axios from 'axios';
-import { db, initializeDatabase } from './db';
+import { db, initializeDatabase } from './db.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
